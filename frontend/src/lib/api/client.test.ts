@@ -819,8 +819,9 @@ describe('SchistApiClient', () => {
 				error: 'Upload failed with status 401',
 				code: 'UNAUTHORIZED'
 			});
-			await vi.runAllTimersAsync();
-			expect(authActions.clearAuth).toHaveBeenCalled();
+			// uploadImage fires the 401 handling without awaiting it, and that path
+			// reaches clearAuth through a dynamic import, which no timer flush waits for.
+			await vi.waitFor(() => expect(authActions.clearAuth).toHaveBeenCalled());
 		});
 
 		it('rejects network errors as NETWORK_ERROR', async () => {

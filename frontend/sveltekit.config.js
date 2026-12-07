@@ -1,4 +1,3 @@
-import { mdsvex } from 'mdsvex';
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
@@ -10,7 +9,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
 	// Consult https://svelte.dev/docs/kit/integrations
 	// for more information about preprocessors
-	preprocess: [vitePreprocess(), mdsvex()],
+	preprocess: [vitePreprocess()],
 	// Force runes mode for our own components only. Libraries in node_modules
 	// keep auto-detection; @testing-library/svelte-core ships a legacy-mode
 	// scaffold component that fails to compile with runes forced on.
@@ -22,8 +21,7 @@ const config = {
 		fallback: 'index.html',
 		precompress: false,
 		strict: true
-	}),
-	extensions: ['.svelte', '.svx']
+	})
 };
 
 export default config;

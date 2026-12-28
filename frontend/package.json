@@ -76,7 +76,7 @@
 		"dompurify": "^3.5.1",
 		"highlight.js": "^11.13.0",
 		"marked": "^18.4.2",
-		"mermaid": "12.4.1"
+		"mermaid": "13.0.0"
 	},
 	"lint-staged": {
 		"*.{js,ts,svelte}": [
